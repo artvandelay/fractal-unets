@@ -1,0 +1,9 @@
+extends:
+  - configs/base.yaml
+  - configs/data/oxford_pet.yaml
+  - configs/model/unet.yaml
+  - configs/train/default.yaml
+
+experiment_name: main_baseline_unet
+train:
+  epochs: 20

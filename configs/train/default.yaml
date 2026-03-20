@@ -1,0 +1,20 @@
+train:
+  epochs: 12
+  grad_accumulation_steps: 1
+  amp: false
+  optimizer:
+    name: adamw
+    lr: 0.0003
+    weight_decay: 0.0001
+  scheduler:
+    name: cosine
+    min_lr: 0.00001
+  loss:
+    name: dice_bce
+    dice_weight: 0.5
+    ce_weight: 0.5
+  early_stopping:
+    enabled: true
+    patience: 4
+metrics:
+  threshold: 0.5

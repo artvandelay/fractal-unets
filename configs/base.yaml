@@ -1,0 +1,64 @@
+experiment_name: base
+seed: 17
+run:
+  root_dir: runs
+  save_every: 5
+  monitor: val_dice
+  monitor_mode: max
+  save_predictions: false
+device:
+  preference: auto
+  allow_mps_fallback: true
+data:
+  name: oxford_pet
+  root: data
+  download: true
+  image_size: 256
+  num_workers: 0
+  batch_size: 4
+  val_batch_size: 4
+  train_split: trainval
+  val_fraction: 0.15
+  label_mode: binary
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  augment:
+    horizontal_flip: 0.5
+    vertical_flip: 0.0
+    rotate_limit: 15
+model:
+  name: unet
+  in_channels: 3
+  out_channels: 1
+  base_channels: 32
+  depth: 5
+  norm: group
+  activation: relu
+  upsample_mode: bilinear
+  residual: true
+  fractal_order: 3
+  fractal_scope: decoder_only
+  merge_op: concat_1x1
+  shared_weights: false
+  path_drop: 0.0
+  deep_supervision: false
+train:
+  epochs: 12
+  grad_accumulation_steps: 1
+  amp: false
+  optimizer:
+    name: adamw
+    lr: 0.0003
+    weight_decay: 0.0001
+  scheduler:
+    name: cosine
+    min_lr: 0.00001
+  loss:
+    name: dice_bce
+    dice_weight: 0.5
+    ce_weight: 0.5
+  early_stopping:
+    enabled: true
+    patience: 4
+metrics:
+  threshold: 0.5

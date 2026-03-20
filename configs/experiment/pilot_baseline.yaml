@@ -1,0 +1,13 @@
+extends:
+  - configs/base.yaml
+  - configs/data/oxford_pet.yaml
+  - configs/model/unet.yaml
+  - configs/train/default.yaml
+
+experiment_name: pilot_baseline_unet
+data:
+  image_size: 256
+  batch_size: 4
+  val_batch_size: 4
+train:
+  epochs: 6

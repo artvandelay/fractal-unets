@@ -1,0 +1,23 @@
+model:
+  name: fractal_unet
+  in_channels: 3
+  out_channels: 1
+  base_channels: 32
+  depth: 5
+  norm: group
+  activation: relu
+  upsample_mode: bilinear
+  residual: true
+  fractal_order: 3
+  fractal_scope: decoder_only
+  merge_op: concat_1x1
+  shared_weights: false
+  path_drop: 0.0
+  deep_supervision: false
+  parameter_matching:
+    enabled: false
+    target_params: null
+    reference_config: null
+    reference_model_overrides: {}
+    search_min_base_channels: 4
+    search_max_base_channels: 128

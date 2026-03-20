@@ -1,0 +1,19 @@
+extends:
+  - configs/base.yaml
+  - configs/data/oxford_pet.yaml
+  - configs/model/fractal_unet.yaml
+  - configs/train/default.yaml
+
+experiment_name: ablation_fractal_order
+train:
+  epochs: 12
+ablation:
+  type: fractal_order
+  values:
+    - 1
+    - 2
+    - 3
+model:
+  parameter_matching:
+    enabled: true
+    reference_config: configs/experiment/main_baseline.yaml

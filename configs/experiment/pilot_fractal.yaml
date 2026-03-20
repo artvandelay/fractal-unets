@@ -1,0 +1,19 @@
+extends:
+  - configs/base.yaml
+  - configs/data/oxford_pet.yaml
+  - configs/model/fractal_unet.yaml
+  - configs/train/default.yaml
+
+experiment_name: pilot_fractal_decoder_order3
+data:
+  image_size: 256
+  batch_size: 4
+  val_batch_size: 4
+train:
+  epochs: 6
+model:
+  fractal_scope: decoder_only
+  fractal_order: 3
+  parameter_matching:
+    enabled: true
+    reference_config: configs/experiment/pilot_baseline.yaml

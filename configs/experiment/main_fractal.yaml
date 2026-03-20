@@ -1,0 +1,15 @@
+extends:
+  - configs/base.yaml
+  - configs/data/oxford_pet.yaml
+  - configs/model/fractal_unet.yaml
+  - configs/train/default.yaml
+
+experiment_name: main_fractal_decoder_order3
+train:
+  epochs: 20
+model:
+  fractal_scope: decoder_only
+  fractal_order: 3
+  parameter_matching:
+    enabled: true
+    reference_config: configs/experiment/main_baseline.yaml
